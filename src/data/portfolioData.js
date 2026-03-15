@@ -44,15 +44,40 @@ export const skills = [
   }
 ]
 
+export const projectCategories = [
+  { id: 'featured',         name: 'Featured' },
+  { id: 'web',              name: 'Web' },
+  { id: 'mobile',           name: 'Mobile' },
+  { id: 'systems-embedded', name: 'Systems & Embedded' },
+  { id: 'all',              name: 'All Projects' },
+]
+
 export const projects = [
   {
     id: 1,
     title: "AI-Powered Study App",
     description: "A fully functioning Flutter study app that optimises study routines, calculates grade averages, analyses marks, and provides AI-driven suggestions for more effective study sessions.",
+    overview: [
+      "A cross-platform mobile app built with Flutter that combines study scheduling, grade tracking, and AI-powered recommendations to help students study smarter. The app analyses your marks over time, calculates weighted grade averages, and uses an AI engine to surface personalised study strategies.",
+      "Designed with a clean, intuitive UI, the app removes the friction from managing academic performance — replacing scattered notes and spreadsheets with a single tool that understands how you study and adapts to help you improve."
+    ],
+    features: [
+      "Grade average calculator with weighted course inputs",
+      "Study session scheduler and time tracker",
+      "AI-generated study suggestions based on performance trends",
+      "Mark analysis with subject-by-subject breakdown",
+      "Cross-platform — runs on both iOS and Android via Flutter"
+    ],
+    highlights: [
+      "Fully functioning cross-platform mobile app",
+      "AI-driven personalisation tailored to each student's data",
+      "Optimises study routines based on real academic performance"
+    ],
     technologies: ["Flutter", "Dart"],
     github: "https://github.com/AliAliAljasim/studyapp",
     live: "#",
     featured: true,
+    category: "mobile",
     date: "August 2025",
     image: null
   },
@@ -60,10 +85,27 @@ export const projects = [
     id: 2,
     title: "Global Climate Monitor",
     description: "A web application that transforms raw NOAA climate records into interactive visualisations — making long-term climate trends intuitive and impactful. Features global temperature anomaly charts spanning 80+ years, real-time CO₂, methane, and Arctic sea ice indicators, and historical data drawn from NASA and NOAA datasets.",
+    overview: [
+      "An interactive web application that turns decades of raw climate data into clear, compelling visualisations. Built on publicly available NASA GISS and NOAA datasets, it makes climate science accessible — not just to researchers, but to anyone who wants to understand how the planet is changing.",
+      "The entire application runs client-side with no backend, processing and rendering data directly in the browser. Charts are interactive, responsive, and designed to tell a coherent story across multiple climate indicators simultaneously."
+    ],
+    features: [
+      "Global temperature anomaly charts spanning 80+ years of NASA GISS data",
+      "Real-time CO₂, methane, and Arctic sea ice extent indicators",
+      "Historical data sourced directly from NASA and NOAA public datasets",
+      "Fully responsive layout — works on desktop, tablet, and mobile",
+      "Zero backend — all data processing done client-side in the browser"
+    ],
+    highlights: [
+      "Deployed live on Vercel",
+      "80+ years of climate data visualised interactively",
+      "Data sourced from NASA GISS and NOAA — no third-party APIs"
+    ],
     technologies: ["JavaScript", "HTML", "CSS"],
     github: "https://github.com/AliAliAljasim/global-climate-Monitor",
     live: "https://global-climate-monitor.vercel.app/",
     featured: true,
+    category: "web",
     date: "March 2026",
     image: "/Global-Climate-Monitor.png"
   },
@@ -71,10 +113,27 @@ export const projects = [
     id: 3,
     title: "Finance Calculator",
     description: "A Python-based calculator that handles basic arithmetic (BEDMAS) and advanced finance functions. Simplifies complex financial calculations, enhancing user efficiency by 40%.",
+    overview: [
+      "A Python command-line calculator designed for both everyday arithmetic and advanced financial use. Built to handle BEDMAS-correct calculations alongside finance-specific functions like compound interest, loan repayment schedules, and investment growth projections.",
+      "The tool was built to eliminate the back-and-forth of manual financial calculations — combining a correct arithmetic engine with domain-specific finance functions in a single, fast CLI tool."
+    ],
+    features: [
+      "Full BEDMAS (order of operations) arithmetic engine",
+      "Compound interest calculator with configurable compounding periods",
+      "Loan repayment schedule generator",
+      "Investment growth projections over custom time horizons",
+      "Clean, interactive command-line interface"
+    ],
+    highlights: [
+      "Improved user calculation efficiency by 40%",
+      "Handles complex multi-step financial expressions correctly",
+      "Single-file Python tool — no dependencies, runs anywhere"
+    ],
     technologies: ["Python"],
     github: "https://github.com/AliAliAljasim/Calculator",
     live: "#",
     featured: false,
+    category: "web",
     date: "June 2024",
     image: null
   },
@@ -82,13 +141,58 @@ export const projects = [
     id: 4,
     title: "Global Temperature Analysis",
     description: "A C-based CSV analysis program that uses Gnuplot to visualize temperature patterns across regions over centuries, computing annual and centurial averages to study Global Warming trends.",
+    overview: [
+      "A data analysis tool written in C that parses large CSV datasets of historical temperature records and uses Gnuplot to render detailed visualisations. Built to study long-term warming trends across different geographic regions spanning multiple centuries.",
+      "The program reads raw climate CSV files, computes annual and century-scale averages per region, and automatically generates comparative charts — giving a clear picture of how global temperatures have shifted over time."
+    ],
+    features: [
+      "Custom CSV parser written from scratch in C",
+      "Annual and centurial temperature average computation",
+      "Multi-region comparative trend analysis",
+      "Automated Gnuplot chart generation from processed data",
+      "Handles large historical datasets spanning multiple centuries"
+    ],
+    highlights: [
+      "Processes centuries of raw temperature records",
+      "Generates publication-quality charts via Gnuplot",
+      "Written entirely in C with no external parsing libraries"
+    ],
     technologies: ["C", "Gnuplot"],
     github: "https://github.com/AliAliAljasim/globalTemperatureAnalysis",
     live: "#",
     featured: false,
+    category: "systems-embedded",
     date: "October 2024",
     image: null
-  }
+  },
+  {
+    id: 5,
+    title: "32 Bit CPU - FPGA Board",
+    description: "A 32-bit CPU design implemented on an FPGA board using VHDL, featuring a custom instruction set architecture, pipelining, and memory management to demonstrate fundamental computer architecture concepts.",
+    overview: [
+      "A fully functional 32-bit CPU designed from the ground up and synthesised onto an FPGA board using VHDL. The design features a custom instruction set architecture (ISA), a multi-stage pipeline, and a working memory management unit — demonstrating core principles of computer architecture at the hardware level.",
+      "Every component — from the ALU and control unit to the pipeline registers and memory interface — was designed and verified in simulation before being deployed to real hardware. This project was a deep dive into digital design, timing constraints, and the gap between software abstractions and physical circuits."
+    ],
+    features: [
+      "Custom 32-bit instruction set architecture (ISA) designed from scratch",
+      "Multi-stage instruction pipeline for improved throughput",
+      "Memory management unit with address decoding",
+      "FPGA-synthesisable VHDL implementation",
+      "Simulation-verified design with testbench coverage"
+    ],
+    highlights: [
+      "Fully synthesised and deployed to real FPGA hardware",
+      "Custom ISA designed from first principles",
+      "Demonstrates pipeline, memory, and control logic at the gate level"
+    ],
+    technologies: ["VHDL"],
+    github: "https://github.com/AliAliAljasim/globalTemperatureAnalysis",
+    live: "#",
+    featured: true,
+    category: "systems-embedded",
+    date: "March 2026",
+    image: null
+  },
 ]
 
 export const experience = [
@@ -155,15 +259,6 @@ export const worksInProgress = [
     description: "A comprehensive finance tracking application that allows users to monitor expenses, set budgets, and visualize Networth trends through interactive dashboards.",
     technologies: ["HTML", "JavaScript", "CSS", "Python"],
     progress: 85,
-    github: "#",
-    status : "In Progress",
-  },
-  {
-    id: 7,
-    title: "32 Bit CPU - FGPA Board",
-    description: "Utilising the information that I have gained from designing an OS, I'm building a 32-bit CPU on an FPGA board using Verilog. This project will deepen my understanding of computer architecture and hardware design principles.",
-    technologies: ["VHDL"],
-    progress: 30,
     github: "#",
     status : "In Progress",
   },

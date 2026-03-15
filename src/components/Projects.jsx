@@ -1,26 +1,17 @@
 import React, { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
+import { useNavigate } from 'react-router-dom'
 import { FaGithub, FaExternalLinkAlt, FaEye, FaCode } from 'react-icons/fa'
-import { projects } from '../data/portfolioData'
+import { projects, projectCategories } from '../data/portfolioData'
 
 const Projects = () => {
   const [filter, setFilter] = useState('featured')
-
-  const categories = [
-    { id: 'featured', name: 'Featured' },
-    { id: 'frontend', name: 'Frontend' },
-    { id: 'fullstack', name: 'Full Stack' },
-    { id: 'all', name: 'All Projects' }
-  ]
+  const navigate = useNavigate()
 
   const filteredProjects = projects.filter(project => {
     if (filter === 'all') return true
     if (filter === 'featured') return project.featured
-    if (filter === 'frontend') return project.technologies.some(tech => 
-      ['React', 'Vue.js', 'Next.js', 'HTML', 'CSS', 'JavaScript'].includes(tech)
-    )
-    if (filter === 'fullstack') return project.technologies.length > 3
-    return true
+    return project.category === filter
   })
 
   const containerVariants = {
@@ -69,7 +60,7 @@ const Projects = () => {
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
         >
-          {categories.map((category) => (
+          {projectCategories.map((category) => (
             <motion.button
               key={category.id}
               onClick={() => setFilter(category.id)}
@@ -101,6 +92,8 @@ const Projects = () => {
                 exit={{ opacity: 0, scale: 0.8 }}
                 transition={{ duration: 0.3 }}
                 className="group"
+                onClick={() => navigate(`/projects/${project.id}`)}
+                style={{ cursor: 'pointer' }}
               >
                 <div className="card h-full flex flex-col overflow-hidden">
                   {/* Project Image */}
@@ -124,6 +117,7 @@ const Projects = () => {
                         className="p-3 bg-white/20 backdrop-blur-sm rounded-full text-white hover:bg-white/30 transition-colors duration-300"
                         whileHover={{ scale: 1.1 }}
                         whileTap={{ scale: 0.9 }}
+                        onClick={e => e.stopPropagation()}
                       >
                         <FaGithub size={20} />
                       </motion.a>
@@ -134,6 +128,7 @@ const Projects = () => {
                         className="p-3 bg-white/20 backdrop-blur-sm rounded-full text-white hover:bg-white/30 transition-colors duration-300"
                         whileHover={{ scale: 1.1 }}
                         whileTap={{ scale: 0.9 }}
+                        onClick={e => e.stopPropagation()}
                       >
                         <FaExternalLinkAlt size={20} />
                       </motion.a>
@@ -180,6 +175,7 @@ const Projects = () => {
                         className="flex-1 btn btn-outline text-center"
                         whileHover={{ scale: 1.02 }}
                         whileTap={{ scale: 0.98 }}
+                        onClick={e => e.stopPropagation()}
                       >
                         <FaCode className="inline mr-2" />
                         Code
@@ -191,6 +187,7 @@ const Projects = () => {
                         className="flex-1 btn btn-primary text-center"
                         whileHover={{ scale: 1.02 }}
                         whileTap={{ scale: 0.98 }}
+                        onClick={e => e.stopPropagation()}
                       >
                         <FaEye className="inline mr-2" />
                         Live Demo
