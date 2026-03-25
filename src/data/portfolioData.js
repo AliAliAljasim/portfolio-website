@@ -76,7 +76,7 @@ export const projects = [
     technologies: ["Flutter", "Dart"],
     github: "https://github.com/AliAliAljasim/studyapp",
     live: "#",
-    featured: true,
+    featured: false,
     category: "mobile",
     date: "August 2025",
     image: null
@@ -290,8 +290,8 @@ export const worksInProgress = [
   {
     id: 7,
     title: "Smart LED Firmware",
-    description: "",
-    technologies: [],
+    description: "Embedded firmware for a smart LED controller, supporting programmable lighting patterns, brightness control, and wireless configuration via a microcontroller.",
+    technologies: ["C", "C++", "Arduino"],
     progress: 0,
     github: "#",
     status: "To Be Started",
