@@ -186,10 +186,43 @@ export const projects = [
       "Demonstrates pipeline, memory, and control logic at the gate level"
     ],
     technologies: ["VHDL"],
-    github: "https://github.com/AliAliAljasim/globalTemperatureAnalysis",
+    github: "https://github.com/AliAliAljasim/cpu32",
     live: "#",
     featured: true,
     category: "systems-embedded",
+    date: "March 2026",
+    image: null
+  },
+  {
+    id: 6,
+    title: "Study Seas - Gamified Study Companion",
+    description: "A React Native mobile app that turns studying into a reward loop — earn fish eggs through focus sessions and daily logins, hatch them into collectible species, and build out your aquarium as you track tasks, grades, and calendar events.",
+    overview: [
+      "Study Seas is a full-stack mobile study companion built with React Native and Firebase, designed to make consistent studying feel rewarding. The app connects focus sessions, task management, and academic tracking to a fish-collection mechanic — complete a Pomodoro, earn an egg, hatch a species, and unlock new aquarium biomes as your collection grows.",
+      "Every feature feeds into the same loop: the timer awards eggs, tasks are linked to sessions, grades and GPA are tracked over semesters, and the aquarium evolves alongside your study habits. The backend is fully real-time via Firestore, with streak tracking, session logging, and rarity-weighted hatching rolls all tied to a single authenticated user profile."
+    ],
+    features: [
+      "Focus timer with Pomodoro, Flowtime, and 52/17 Rule study techniques",
+      "Task manager with priority levels, subtasks, repeat intervals, and real-time Firestore sync",
+      "Calendar with colour-coded event categories and upcoming event panel",
+      "Grade tracker with weighted assignments, letter grades, and cumulative GPA trend chart",
+      "Aquarium with 51 collectible fish species across 6 rarity tiers and 7 unlockable biomes",
+      "Daily login egg bonus with Eastern Time midnight detection",
+      "7 hand-crafted SVG biome backgrounds with particle effects and fluid animations",
+      "Firebase Authentication with email/password and Google OAuth",
+      "Light/dark/system theme support with persistent state",
+      "First-time user tutorial overlay with step-based spotlight progression"
+    ],
+    highlights: [
+      "Full gamification loop: study session → egg reward → rarity-weighted hatch → biome unlock",
+      "51 unique fish sprites rendered as SVGs across Trash, Common, Uncommon, Rare, Epic, and Legendary tiers",
+      "Real-time Firestore architecture with onSnapshot listeners for live cross-tab consistency"
+    ],
+    technologies: ["React Native", "Expo", "TypeScript", "Firebase", "Firestore", "React Native SVG"],
+    github: "https://github.com/AliAliAljasim/study-seas-app",
+    live: "#",
+    featured: true,
+    category: "mobile",
     date: "March 2026",
     image: null
   },
@@ -203,7 +236,7 @@ export const experience = [
     location: "Montreal, Quebec",
     description: "Developing AI-powered agent tools to automate complex, repetitive tasks.",
     achievements: [
-      "Automated repetitive enterprise workfl ows saving ~10–15 hours of manual work per week by developing AI-powered autonomous agents designed to solve operational tasks",
+      "Automated repetitive enterprise workflows saving ~10–15 hours of manual work per week by developing AI-powered autonomous agents designed to solve operational tasks",
       "Improved AI agent execution speed by ~30% by building optimised Python-based interfaces and agent interaction pipelines",
       "Increased AI response accuracy by ~90% through advanced prompt engineering strategies for autonomous agent workflows"
     ]
@@ -228,22 +261,14 @@ export const experience = [
     description: "Conducted technical repairs and maintenance on industrial equipment, large-scale servers, and corporate software systems.",
     achievements: [
       "Improved reliability of enterprise server and industrial equipment infrastructure across 10+ internal systems by diagnosing and resolving hardware and software failures using Oracle systems, proxy networks, and enterprise development tools",
-      "Increased infrastructure scalability and deployment effi ciency by ~30% by assisting in the migration of 20+ enterprise server workloads to AWS cloud environments",
+      "Increased infrastructure scalability and deployment efficiency by ~30% by assisting in the migration of 20+ enterprise server workloads to AWS cloud environments",
       "Reduced system downtime incidents by ~25% by collaborating with cross-functional engineering teams to troubleshoot and resolve complex infrastructure and networking issues"
     ]
   }
 ]
 
 export const worksInProgress = [
-  {
-    id: 2,
-    title: "Study Seas - The All in One Study App",
-    description: "Converting the AI-Powered Study App into a cross-platform Native ReactJS application, enhancing accessibility and user experience across devices.",
-    technologies: ["Typescript", "ReactJS"],
-    progress: 95,
-    github: "#",
-    status : "In Progress",
-  },  
+
   {
     id: 3,
     title: "CPU Operating System",
@@ -263,13 +288,13 @@ export const worksInProgress = [
     status : "In Progress",
   },
   {
-    id: 4,
-    title: "Fitness Tracker",
-    description: "Have you noticed how expensive fitness trackers can be? I'm building a cost-effective fitness tracking app that uses smartphone sensors to monitor physical activity, , providing users with insights to improve their health and wellness.",
-    technologies: ["Typescript", "ReactJS"],
+    id: 7,
+    title: "Smart LED Firmware",
+    description: "",
+    technologies: [],
     progress: 0,
     github: "#",
-    status : "To Be Started",
+    status: "To Be Started",
   },
   {
     id: 5,
