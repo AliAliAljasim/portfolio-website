@@ -97,18 +97,17 @@ const Projects = () => {
               >
                 <div className="card h-full flex flex-col overflow-hidden">
                   {/* Project Image */}
-                  <div className="relative overflow-hidden rounded-lg mb-4">
-                    {project.image ? (
-                      <img
-                        src={project.image}
-                        alt={project.title}
-                        className="w-full h-48 object-cover transition-transform duration-300"
-                      />
-                    ) : (
-                      <div className="w-full h-48 bg-gradient-to-br from-primary/20 to-accent/20 flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
-                        <span className="text-4xl font-bold text-primary/40">{project.title[0]}</span>
-                      </div>
-                    )}
+                  {project.image && (
+                  <div className="relative overflow-hidden rounded-lg mb-4" style={{ height: project.images ? '280px' : '192px', background: project.images ? '#0f172a' : 'transparent' }}>
+                    <img
+                      src={project.image}
+                      alt={project.title}
+                      className="w-full h-full transition-transform duration-300"
+                      style={{
+                        objectFit: project.images ? 'contain' : 'cover',
+                        objectPosition: 'center',
+                      }}
+                    />
                     <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center space-x-4">
                       <motion.a
                         href={project.github}
@@ -139,6 +138,7 @@ const Projects = () => {
                       </div>
                     )}
                   </div>
+                  )}
 
                   {/* Project Content */}
                   <div className="flex-1 flex flex-col">
@@ -172,7 +172,7 @@ const Projects = () => {
                         href={project.github}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex-1 btn btn-outline text-center"
+                        className={`${project.live && project.live !== '#' ? 'flex-1' : 'w-full'} btn btn-outline text-center`}
                         whileHover={{ scale: 1.02 }}
                         whileTap={{ scale: 0.98 }}
                         onClick={e => e.stopPropagation()}
@@ -180,18 +180,20 @@ const Projects = () => {
                         <FaCode className="inline mr-2" />
                         Code
                       </motion.a>
-                      <motion.a
-                        href={project.live}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex-1 btn btn-primary text-center"
-                        whileHover={{ scale: 1.02 }}
-                        whileTap={{ scale: 0.98 }}
-                        onClick={e => e.stopPropagation()}
-                      >
-                        <FaEye className="inline mr-2" />
-                        Live Demo
-                      </motion.a>
+                      {project.live && project.live !== '#' && (
+                        <motion.a
+                          href={project.live}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="flex-1 btn btn-primary text-center"
+                          whileHover={{ scale: 1.02 }}
+                          whileTap={{ scale: 0.98 }}
+                          onClick={e => e.stopPropagation()}
+                        >
+                          <FaEye className="inline mr-2" />
+                          Live Demo
+                        </motion.a>
+                      )}
                     </div>
                   </div>
                 </div>

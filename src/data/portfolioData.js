@@ -224,7 +224,19 @@ export const projects = [
     featured: true,
     category: "mobile",
     date: "March 2026",
-    image: null
+    image: "/StudySeas.png",
+    images: [
+      "/StudySeas/IMG_2622.png",
+      "/StudySeas/IMG_2623.png",
+      "/StudySeas/IMG_2624.png",
+      "/StudySeas/IMG_2625.png",
+      "/StudySeas/IMG_2626.png",
+      "/StudySeas/IMG_2627.png",
+      "/StudySeas/IMG_2628.png",
+      "/StudySeas/IMG_2629.png",
+      "/StudySeas/IMG_2630.png",
+      "/StudySeas/IMG_2631.png",
+    ]
   },
 ]
 

@@ -1,7 +1,7 @@
-import React from 'react'
+import React, { useState } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
-import { motion } from 'framer-motion'
-import { FaGithub, FaExternalLinkAlt, FaArrowLeft, FaCheckCircle, FaStar } from 'react-icons/fa'
+import { motion, AnimatePresence } from 'framer-motion'
+import { FaGithub, FaExternalLinkAlt, FaArrowLeft, FaCheckCircle, FaStar, FaChevronLeft, FaChevronRight } from 'react-icons/fa'
 import { projects, projectCategories } from '../data/portfolioData'
 
 const fadeUp = (delay = 0) => ({
@@ -9,6 +9,91 @@ const fadeUp = (delay = 0) => ({
   animate: { opacity: 1, y: 0 },
   transition: { duration: 0.5, delay }
 })
+
+const Slideshow = ({ images, title }) => {
+  const [current, setCurrent] = useState(0)
+  const [direction, setDirection] = useState(1)
+
+  const go = (delta) => {
+    setDirection(delta)
+    setCurrent(i => (i + delta + images.length) % images.length)
+  }
+
+  return (
+    <div style={{ position: 'relative', borderRadius: '1rem', overflow: 'hidden', background: '#0f172a', height: '440px' }}>
+      <AnimatePresence mode="wait" custom={direction}>
+        <motion.img
+          key={current}
+          src={images[current]}
+          alt={`${title} screenshot ${current + 1}`}
+          custom={direction}
+          initial={{ opacity: 0, x: direction * 60 }}
+          animate={{ opacity: 1, x: 0 }}
+          exit={{ opacity: 0, x: direction * -60 }}
+          transition={{ duration: 0.3 }}
+          style={{ width: '100%', height: '100%', objectFit: 'contain', display: 'block' }}
+        />
+      </AnimatePresence>
+
+      {/* Prev / Next */}
+      {images.length > 1 && (
+        <>
+          <button
+            onClick={() => go(-1)}
+            style={{
+              position: 'absolute', left: '0.75rem', top: '50%', transform: 'translateY(-50%)',
+              background: 'rgba(0,0,0,0.45)', border: 'none', borderRadius: '50%',
+              width: '2.2rem', height: '2.2rem', display: 'flex', alignItems: 'center',
+              justifyContent: 'center', cursor: 'pointer', color: 'white',
+            }}
+          >
+            <FaChevronLeft size={13} />
+          </button>
+          <button
+            onClick={() => go(1)}
+            style={{
+              position: 'absolute', right: '0.75rem', top: '50%', transform: 'translateY(-50%)',
+              background: 'rgba(0,0,0,0.45)', border: 'none', borderRadius: '50%',
+              width: '2.2rem', height: '2.2rem', display: 'flex', alignItems: 'center',
+              justifyContent: 'center', cursor: 'pointer', color: 'white',
+            }}
+          >
+            <FaChevronRight size={13} />
+          </button>
+        </>
+      )}
+
+      {/* Dots */}
+      <div style={{ position: 'absolute', bottom: '0.75rem', left: '50%', transform: 'translateX(-50%)', display: 'flex', gap: '0.4rem' }}>
+        {images.map((_, i) => (
+          <button
+            key={i}
+            onClick={() => { setDirection(i > current ? 1 : -1); setCurrent(i) }}
+            style={{
+              width: i === current ? '1.4rem' : '0.5rem',
+              height: '0.5rem',
+              borderRadius: '9999px',
+              background: i === current ? '#6366f1' : 'rgba(255,255,255,0.45)',
+              border: 'none',
+              cursor: 'pointer',
+              transition: 'all 0.25s',
+              padding: 0,
+            }}
+          />
+        ))}
+      </div>
+
+      {/* Counter */}
+      <div style={{
+        position: 'absolute', top: '0.75rem', right: '0.75rem',
+        background: 'rgba(0,0,0,0.45)', color: 'white', borderRadius: '9999px',
+        padding: '0.2rem 0.65rem', fontSize: '0.78rem', fontWeight: 600,
+      }}>
+        {current + 1} / {images.length}
+      </div>
+    </div>
+  )
+}
 
 const ProjectDetail = () => {
   const { id } = useParams()
@@ -65,32 +150,36 @@ const ProjectDetail = () => {
           Back to Projects
         </motion.button>
 
-        {/* Hero Image */}
-        <motion.div style={{ marginBottom: '2.5rem' }} {...fadeUp(0.05)}>
-        <div className="relative overflow-hidden rounded-2xl">
-          {project.image ? (
-            <img
-              src={project.image}
-              alt={project.title}
-              className="w-full object-cover"
-              style={{ maxHeight: '440px' }}
-            />
+        {/* Hero Image / Slideshow */}
+        <motion.div style={{ marginBottom: '2.5rem', position: 'relative' }} {...fadeUp(0.05)}>
+          {project.images?.length > 0 ? (
+            <Slideshow images={project.images} title={project.title} />
           ) : (
-            <div
-              className="w-full flex items-center justify-center bg-gradient-to-br from-primary/20 to-accent/20"
-              style={{ height: '280px' }}
-            >
-              <span style={{ fontSize: '6rem', fontWeight: 800, color: 'rgba(99,102,241,0.2)' }}>
-                {project.title[0]}
-              </span>
+            <div className="relative overflow-hidden rounded-2xl">
+              {project.image ? (
+                <img
+                  src={project.image}
+                  alt={project.title}
+                  className="w-full object-cover"
+                  style={{ maxHeight: '440px' }}
+                />
+              ) : (
+                <div
+                  className="w-full flex items-center justify-center bg-gradient-to-br from-primary/20 to-accent/20"
+                  style={{ height: '280px' }}
+                >
+                  <span style={{ fontSize: '6rem', fontWeight: 800, color: 'rgba(99,102,241,0.2)' }}>
+                    {project.title[0]}
+                  </span>
+                </div>
+              )}
             </div>
           )}
           {project.featured && (
-            <div className="absolute top-5 left-5 px-3 py-1 bg-accent text-white text-xs font-bold rounded-full flex items-center gap-1">
+            <div className="absolute top-3 left-3 px-3 py-1 bg-accent text-white text-xs font-bold rounded-full flex items-center gap-1" style={{ zIndex: 10 }}>
               <FaStar size={10} /> Featured
             </div>
           )}
-        </div>
         </motion.div>
 
         {/* Title + Meta */}
@@ -116,7 +205,7 @@ const ProjectDetail = () => {
         {/* Overview */}
         {project.overview && (
           <motion.div className="mb-10" {...fadeUp(0.15)}>
-            <h2 style={{ fontSize: '1.1rem', fontWeight: 700, color: '#0f172a', marginBottom: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.08em', fontSize: '0.8rem', color: '#94a3b8' }}>
+            <h2 style={{ fontSize: '0.8rem', fontWeight: 700, color: '#94a3b8', marginBottom: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.08em' }}>
               Overview
             </h2>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.9rem' }}>
