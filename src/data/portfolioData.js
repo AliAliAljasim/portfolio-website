@@ -47,6 +47,7 @@ export const skills = [
 export const projectCategories = [
   { id: 'featured',         name: 'Featured' },
   { id: 'web',              name: 'Web' },
+  { id: 'desktop',          name: 'Desktop' },
   { id: 'mobile',           name: 'Mobile' },
   { id: 'systems-embedded', name: 'Systems & Embedded' },
   { id: 'all',              name: 'All Projects' },
@@ -107,7 +108,7 @@ export const projects = [
     featured: true,
     category: "web",
     date: "March 2026",
-    image: "/Global-Climate-Monitor.png"
+    image: "/Global-Climate-Monitor.webp"
   },
   {
     id: 3,
@@ -195,7 +196,7 @@ export const projects = [
   },
   {
     id: 6,
-    title: "Study Seas - Gamified Study Companion",
+    title: "Study Seas\u00a0- Gamified Study Companion",
     description: "A React Native mobile app that turns studying into a reward loop — earn fish eggs through focus sessions and daily logins, hatch them into collectible species, and build out your aquarium as you track tasks, grades, and calendar events.",
     overview: [
       "Study Seas is a full-stack mobile study companion built with React Native and Firebase, designed to make consistent studying feel rewarding. The app connects focus sessions, task management, and academic tracking to a fish-collection mechanic — complete a Pomodoro, earn an egg, hatch a species, and unlock new aquarium biomes as your collection grows.",
@@ -224,19 +225,136 @@ export const projects = [
     featured: true,
     category: "mobile",
     date: "March 2026",
-    image: "/StudySeas.png",
+    image: "/StudySeas.webp",
     images: [
-      "/StudySeas/IMG_2622.png",
-      "/StudySeas/IMG_2623.png",
-      "/StudySeas/IMG_2624.png",
-      "/StudySeas/IMG_2625.png",
-      "/StudySeas/IMG_2626.png",
-      "/StudySeas/IMG_2627.png",
-      "/StudySeas/IMG_2628.png",
-      "/StudySeas/IMG_2629.png",
-      "/StudySeas/IMG_2630.png",
-      "/StudySeas/IMG_2631.png",
+      "/StudySeas/IMG_2622.webp",
+      "/StudySeas/IMG_2623.webp",
+      "/StudySeas/IMG_2624.webp",
+      "/StudySeas/IMG_2625.webp",
+      "/StudySeas/IMG_2626.webp",
+      "/StudySeas/IMG_2627.webp",
+      "/StudySeas/IMG_2628.webp",
+      "/StudySeas/IMG_2629.webp",
+      "/StudySeas/IMG_2630.webp",
+      "/StudySeas/IMG_2631.webp",
     ]
+  },
+  {
+    id: 7,
+    title: "Finance Tracker",
+    description: "A university project: a personal finance web app for Canadians that reads bank and credit card statements, categorises the transactions, and tracks budgets and TFSA, FHSA and RRSP room, with all AI running locally.",
+    overview: [
+      "A university project built for Canadians who want to see where their money goes. You upload a bank or credit card statement, the app pulls out the transactions, sorts them into spending categories and lets you review them before anything is saved.",
+      "All AI runs locally through Ollama, so no statement text or financial data leaves the machine. The backend is Python and Flask, with server-rendered pages in plain JavaScript and CSS and local JSON storage."
+    ],
+    features: [
+      "Statement upload from PDF, JPG or PNG, with OCR for scans and masked account numbers",
+      "Review screen to edit, recategorise or skip duplicates before saving",
+      "Auto-categorisation from your own merchant rules, keyword rules, then a local LLM",
+      "Monthly budgets with alerts at 80% and 100% of a limit",
+      "Contribution room tracking for TFSA, FHSA, RRSP and other registered accounts",
+      "AI assistant that answers questions about your own data"
+    ],
+    highlights: [
+      "Private by design: AI runs locally with Ollama",
+      "Checks that statement balances add up after parsing",
+      "Built around Canadian registered accounts"
+    ],
+    technologies: ["Python", "Flask", "JavaScript", "CSS", "Ollama"],
+    github: "https://github.com/AliAliAljasim/tide-finance-tracker",
+    live: "#",
+    featured: true,
+    category: "web",
+    date: "November 2026",
+    image: null,
+    video: null // demo video: put the file in public/ and set e.g. "/finance-demo.mp4"
+  },
+  {
+    id: 8,
+    title: "Rook",
+    description: "A note-taking assistant for an Obsidian vault: chat with your notes, see how they link on a 2D or 3D map, and let it write only inside the vault.",
+    overview: [
+      "Rook is a Windows desktop app that runs the Claude Code CLI in WSL against an Obsidian vault. It can read, search and write notes from a chat, and its edits can be undone."
+    ],
+    features: [
+      "Chat with your notes, with undo for edits",
+      "Note viewer and link map with several 2D and 3D views",
+      "Web clipping and quick capture",
+      "Voice dictation with whisper.cpp",
+      "Scheduled notes and updates from GitHub releases"
+    ],
+    technologies: ["Electron", "JavaScript", "Claude Code", "whisper.cpp"],
+    github: "https://github.com/AliAliAljasim/Rook",
+    live: "#",
+    featured: true,
+    category: "desktop",
+    date: "December 2026",
+    image: "/rook/1.webp",
+    images: ["/rook/1.webp", "/rook/2.webp", "/rook/3.webp", "/rook/4.webp"]
+  },
+  {
+    id: 9,
+    title: "Wren",
+    description: "A personal assistant for the day that brings together calendar, mail, school, money, memory and voice, with a companion phone app.",
+    overview: [
+      "Wren is a Windows desktop app with a TypeScript server inside it, plus an Expo phone app that talks to it over the local network. It connects to Google Calendar, Gmail and, read-only, to bank data through Plaid."
+    ],
+    features: [
+      "Daily brief from your calendar, mail and tasks",
+      "Grades and study planning",
+      "Budgets and subscription tracking",
+      "Voice conversation",
+      "Companion phone app"
+    ],
+    technologies: ["Electron", "TypeScript", "Express", "Expo", "Claude"],
+    live: "#",
+    featured: true,
+    category: "desktop",
+    date: "December 2026",
+    image: "/wren/1.webp",
+    images: ["/wren/1.webp", "/wren/2.webp", "/wren/3.webp", "/wren/4.webp"]
+  },
+  {
+    id: 10,
+    title: "Canary",
+    description: "A desktop music player for your YouTube Music library, with a turntable view, a mini player and no server or tracking.",
+    overview: [
+      "Canary signs in to Google from your own computer and plays your playlists and liked music. There is no Canary server, account or analytics."
+    ],
+    features: [
+      "Your playlists and liked music",
+      "Turntable now-playing view",
+      "Mini player",
+      "Search and add to playlists"
+    ],
+    technologies: ["Electron", "JavaScript", "YouTube Data API"],
+    github: "https://github.com/AliAliAljasim/Canary",
+    live: "#",
+    featured: true,
+    category: "desktop",
+    date: "November 2026",
+    image: "/canary/1.webp",
+    images: ["/canary/1.webp", "/canary/2.webp", "/canary/3.webp"]
+  },
+  {
+    id: 11,
+    title: "Starling",
+    description: "An AI-supported video editor with a built-in option for Manim animations.",
+    overview: [
+      "Starling is a desktop video editor with AI support. Claude does the edit, then I review it, add notes and export. It also has a built-in animations option powered by Manim."
+    ],
+    features: [
+      "AI-supported video editing",
+      "Built-in animations option with Manim",
+      "Automated transcription",
+      "Review and notes on each version"
+    ],
+    technologies: ["Python", "ffmpeg", "faster-whisper", "Manim", "Flask", "Electron"],
+    live: "#",
+    featured: true,
+    category: "desktop",
+    date: "December 2026",
+    image: null
   },
 ]
 
@@ -283,21 +401,12 @@ export const worksInProgress = [
 
   {
     id: 3,
-    title: "CPU Operating System",
-    description: "Designing and implementing a basic operating system in C that manages CPU processes, memory allocation, and file systems, providing a foundational understanding of OS principles.",
-    technologies: ["C", "Assembly"],
+    title: "AliOS",
+    description: "A 32-bit x86 operating system written in C and NASM, with UEFI boot, an NVMe driver, its own filesystem, preemptive scheduling, fork/exec, copy-on-write memory and a shell. The OS is complete; testing and hardware fine-tuning are next.",
+    technologies: ["C", "NASM"],
     progress: 90,
     github: "#",
-    status : "In Progress",
-  },
-  {
-    id: 1,
-    title: "Finance Tracker",
-    description: "A comprehensive finance tracking application that allows users to monitor expenses, set budgets, and visualize Networth trends through interactive dashboards.",
-    technologies: ["HTML", "JavaScript", "CSS", "Python"],
-    progress: 85,
-    github: "#",
-    status : "In Progress",
+    status : "Hardware Testing",
   },
   {
     id: 7,

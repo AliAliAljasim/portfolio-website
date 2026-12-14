@@ -2,39 +2,21 @@
 
 A modern, responsive portfolio website built with React and Framer Motion featuring smooth animations and transitions.
 
-## Features
+## What is in it
 
-- 🎨 **Modern Design**: Clean, professional layout with beautiful gradients and animations
-- 📱 **Responsive**: Fully responsive design that works on all devices
-- ⚡ **Smooth Animations**: Powered by Framer Motion for fluid transitions
-- 🎯 **Interactive Elements**: Hover effects, scroll animations, and interactive components
-- 🚀 **Fast Performance**: Built with Vite for optimal development and build performance
-- 📧 **Contact Form**: Functional contact form with validation
-- 🎨 **Customizable**: Easy to customize with your own content and styling
+- One screen, no page scrolling: a dock switches between Home, About, Projects, Skills, WIP and Contact
+- A full-screen Three.js particle scene that reshapes and moves for each screen and project
+- Project panels with their own links (`/projects/:id`), including a CPU simulation for the CPU32 project
+- Contact form that opens the visitor's email app (there is no mail server)
+- Animation follows the device's reduced-motion setting, with an on-page switch (`?motion=on` or `?motion=off` also works)
 
-## Sections
-
-- **Hero**: Eye-catching introduction with animated elements
-- **About**: Personal information, experience, and education
-- **Skills**: Interactive skill bars and technology showcase
-- **Projects**: Portfolio projects with filtering and live demos
-- **Contact**: Contact form and social media links
-- **Footer**: Additional links and information
-
-## Technologies Used
-
-- React 18
-- Framer Motion (animations)
-- React Icons
-- Vite (build tool)
-- CSS3 with custom properties
-- Responsive design principles
+React, React Router, Framer Motion, Three.js, Tailwind CSS 4 and Vite.
 
 ## Getting Started
 
 ### Prerequisites
 
-- Node.js (version 14 or higher)
+- Node.js (version 18 or higher)
 - npm or yarn
 
 ### Installation
@@ -61,7 +43,7 @@ npm run dev
 
 1. **Personal Information**: Edit `src/data/portfolioData.js` to update your personal information, skills, projects, and experience.
 
-2. **Styling**: Modify `src/styles/index.css` to change colors, fonts, and overall styling.
+2. **Styling**: Colors and fonts are custom properties at the top of `src/styles/index.css`.
 
 3. **Content**: Update the content in each component to match your personal brand.
 
@@ -74,30 +56,6 @@ npm run dev
 - `npm run preview` - Preview production build
 - `npm run lint` - Run ESLint
 
-## Project Structure
-
-```
-portfolio-website/
-├── public/
-├── src/
-│   ├── components/
-│   │   ├── Header.jsx
-│   │   ├── Hero.jsx
-│   │   ├── About.jsx
-│   │   ├── Skills.jsx
-│   │   ├── Projects.jsx
-│   │   ├── Contact.jsx
-│   │   └── Footer.jsx
-│   ├── data/
-│   │   └── portfolioData.js
-│   ├── styles/
-│   │   └── index.css
-│   ├── App.jsx
-│   └── main.jsx
-├── package.json
-└── README.md
-```
-
 ## Deployment
 
 The project can be deployed to any static hosting service:
@@ -108,14 +66,6 @@ npm run build
 ```
 
 2. Deploy the `dist` folder to your hosting service (Netlify, Vercel, GitHub Pages, etc.)
-
-## Customization Tips
-
-- Update the color scheme by modifying CSS custom properties in `index.css`
-- Add more sections by creating new components and importing them in `App.jsx`
-- Customize animations by adjusting Framer Motion variants
-- Add more interactive elements using React hooks and Framer Motion
-- Implement a blog section or testimonials section for more content
 
 ## License
 
