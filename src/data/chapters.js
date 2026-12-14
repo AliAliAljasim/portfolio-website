@@ -8,9 +8,9 @@ const CREAM = ['#f6f1ea', '#e0a458']
 // Order on the projects screen, and each project's sculpture.
 const LOOKS = [
   { id: 8, shape: 'book', colors: AMBER, line: 'Chat with your Obsidian notes and see how they link.' },
-  { id: 9, shape: 'wren', colors: GOLD, line: 'Calendar, mail, school and money in one daily assistant.' },
+  { id: 9, shape: 'wren', colors: AMBER, line: 'Calendar, mail, school and money in one daily assistant.' },
   { id: 10, shape: 'vinyl', colors: CREAM, line: 'Your YouTube Music library on a turntable.' },
-  { id: 11, shape: 'flock', colors: AMBER, line: 'An AI-supported video editor with built-in Manim animations.' },
+  { id: 11, shape: 'starling', colors: AMBER, line: 'An AI-supported video editor with built-in Manim animations.' },
   { id: 7, shape: 'donut', colors: GOLD, line: 'Reads bank statements and tracks budgets, with the AI running on your own machine.' },
   { id: 6, shape: 'fish', colors: AMBER, line: 'Study, earn a fish egg, grow an aquarium.', portrait: true },
   { id: 2, shape: 'globe', colors: CREAM, line: 'Decades of NASA and NOAA records, turned into interactive charts.' },

@@ -21,6 +21,14 @@ const vertex = /* glsl */ `
     return p;
   }
 
+  // The swirling field from Wren's own animation.
+  vec3 flow(vec3 p, float time) {
+    return vec3(
+      sin(p.y * 2.1 + time) + sin(p.z * 3.7 - time * 0.7),
+      sin(p.z * 2.3 + time * 0.8) + sin(p.x * 3.1 + time * 0.5),
+      sin(p.x * 2.7 - time * 0.9) + sin(p.y * 3.3 + time * 0.6)) * 0.5;
+  }
+
   // Movement inside a sculpture, in its own coordinates.
   vec3 alive(vec3 p, float mode) {
     float t = uTime;
@@ -35,15 +43,22 @@ const vertex = /* glsl */ `
     else if (mode < 8.5) p.y += sin(t * 1.6 + p.y * 2.0) * 0.14;                                                   // layers float
     else if (mode < 9.5) p.xy += vec2(sin(t * 0.5 + p.z), cos(t * 0.4 + p.x * 0.3)) * 0.7;                         // dust drifts
     else if (mode < 10.5) { float spin = t * 0.5; p.xy = mat2(cos(spin), sin(spin), -sin(spin), cos(spin)) * p.xy; } // gear and budget ring turn
-    else if (mode < 11.5) p += vec3(sin(p.y * 1.3 + t * 1.4) * 1.1, cos(p.x * 0.9 + t * 1.1) * 0.8, sin(p.x + p.y + t) * 0.9); // flock swirls
-    else if (mode < 12.5) { p.y += abs(sin(t * 2.6)) * 0.35; p.x += smoothstep(0.0, -4.0, p.x) * sin(t * 6.0) * 0.18; }       // wren hops, flicks its tail
+    else if (mode < 12.5) {                                                                                        // Wren's orb, as in the app
+      float r = length(p), w = t * 0.55, y = p.y / r;
+      float a = w * (0.22 + 0.16 * (1.0 - y * y));
+      vec3 q = p / r;
+      q.xz = mat2(cos(a), -sin(a), sin(a), cos(a)) * q.xz;
+      q += flow(q * 1.4, w) * 0.34;
+      q += flow(q * 2.6 + 4.0, w * 1.64) * 0.14;
+      p = normalize(q) * r * (1.0 + 0.012 * sin(w * 0.9));
+    }
     else if (length(p.xy) < 3.4) { float spin = -t * 1.6; p.xy = mat2(cos(spin), sin(spin), -sin(spin), cos(spin)) * p.xy; }  // record spins
     return p;
   }
 
   void main() {
-    vec3 a = turn(mix(position, alive(position, uModeA), uLive) * uScaleA, uYawA, uPitchA) + uOffsetA;
-    vec3 b = turn(mix(aTo, alive(aTo, uModeB), uLive) * uScaleB, uYawB, uPitchB) + uOffsetB;
+    vec3 a = turn(mix(position, alive(position, uModeA), max(uLive, step(abs(uModeA - 12.0), 0.5))) * uScaleA, uYawA, uPitchA) + uOffsetA;
+    vec3 b = turn(mix(aTo, alive(aTo, uModeB), max(uLive, step(abs(uModeB - 12.0), 0.5))) * uScaleB, uYawB, uPitchB) + uOffsetB;
     float m = smoothstep(0.0, 1.0, clamp(uMix * 1.6 - aSeed * 0.6, 0.0, 1.0));
     vec3 p = mix(a, b, m);
 
@@ -63,6 +78,10 @@ const vertex = /* glsl */ `
     float shade = fract(aSeed * 7.0);
     vColor = mix(mix(uColorA1, uColorA2, shade), mix(uColorB1, uColorB2, shade), m);
     vColor += spark * 0.5 + push * 0.5;
+    // The orb's far side is dimmer, which is what makes it read as a sphere.
+    float orbness = mix(step(abs(uModeA - 12.0), 0.5), step(abs(uModeB - 12.0), 0.5), m);
+    float depth = clamp((p.z - mix(uOffsetA.z, uOffsetB.z, m)) / 7.0 + 0.5, 0.0, 1.0);
+    vColor *= mix(1.0, 0.3 + 1.2 * depth * depth, orbness);
     vGlow = 0.6 + 0.4 * sin(uTime * 2.0 + aSeed * 100.0);
   }
 `
@@ -78,7 +97,7 @@ const fragment = /* glsl */ `
   }
 `
 
-const MODES = { name: 1, hello: 1, fish: 2, globe: 3, chip: 4, network: 5, waves: 6, bars: 7, layers: 8, dust: 9, gear: 10, book: 8, donut: 10, flock: 11, wren: 12, vinyl: 13 }
+const MODES = { name: 1, hello: 1, fish: 2, globe: 3, chip: 4, network: 5, waves: 6, bars: 7, layers: 8, dust: 9, gear: 10, book: 8, donut: 10, starling: 8, wren: 12, vinyl: 13 }
 const lerp = (a, b, t) => a + (b - a) * t
 
 const smooth = (t) => t * t * (3 - 2 * t)
@@ -185,7 +204,7 @@ export default function ParticleScene({ stage }) {
       if (stop.shape === 'dust') return [time * 0.05, 0]
       if (stop.shape === 'vinyl') return [Math.sin(time * 0.5) * 0.25 + spin, -0.5]
       if (stop.shape === 'donut') return [Math.sin(time * 0.6) * 0.35 + spin, -0.55]
-      if (stop.shape === 'book') return [Math.sin(time * 0.9) * 0.55 + spin, 0.05]
+      if (stop.shape === 'book' || stop.shape === 'starling') return [Math.sin(time * 0.9) * 0.55 + spin, 0.05]
       if (stop.side === 'center') return [Math.sin(time * 0.4) * 0.08 + spin * 0.4, 0]
       return [Math.sin(time * 0.8) * (stop.shape === 'network' ? 0.75 : 0.3) + spin, 0.1]
     }

@@ -198,34 +198,16 @@ const book = (n) =>
     ctx.stroke()
   })
 
-// A wren: round body, short beak, tail cocked straight up.
+// Wren's assistant: the murmuration orb from the app, a shell of points round a sphere
+// with a few stragglers further out. The scene stirs and turns it.
 const wren = (n) =>
-  fromCanvas(n, 10, 1.1, (ctx) => {
-    ctx.beginPath()
-    ctx.ellipse(440, 290, 160, 120, -0.2, 0, TAU)
-    ctx.fill()
-    ctx.beginPath()
-    ctx.arc(565, 190, 82, 0, TAU)
-    ctx.fill()
-    ctx.beginPath()
-    ;[[630, 160], [745, 178], [635, 212]].forEach(([x, y]) => ctx.lineTo(x, y))
-    ctx.fill()
-    ctx.beginPath()
-    ;[[345, 300], [190, 70], [255, 55], [420, 230]].forEach(([x, y]) => ctx.lineTo(x, y))
-    ctx.fill()
-    ctx.lineWidth = 14
-    ctx.beginPath()
-    ctx.moveTo(430, 390)
-    ctx.lineTo(405, 470)
-    ctx.lineTo(455, 470)
-    ctx.moveTo(500, 385)
-    ctx.lineTo(490, 470)
-    ctx.lineTo(540, 470)
-    ctx.stroke()
-    ctx.globalCompositeOperation = 'destination-out'
-    ctx.beginPath()
-    ctx.arc(590, 170, 15, 0, TAU)
-    ctx.fill()
+  build(n, (i, random) => {
+    const y = random() * 2 - 1
+    const a = random() * TAU
+    const around = Math.sqrt(1 - y * y)
+    const stray = random() > 0.955
+    const r = stray ? 4.1 + random() * 0.9 : 3 + 0.65 * random() ** 3
+    return [Math.cos(a) * around * r, y * r, Math.sin(a) * around * r]
   })
 
 // A record with a label, a sheen that shows it turning, and a tonearm resting outside it.
@@ -247,14 +229,26 @@ const vinyl = (n) =>
     return [Math.cos(a) * r, Math.sin(a) * r, 0]
   })
 
-// A murmuration of starlings.
-const flock = (n) =>
-  build(n, (i, random) => {
-    const a = random() * TAU
-    const b = Math.acos(2 * random() - 1)
-    const r = Math.cbrt(random())
-    const x = Math.sin(b) * Math.cos(a) * r * 4.2
-    return [x, Math.cos(b) * r * 1.9 + Math.sin(x * 0.9) * 0.9, Math.sin(b) * Math.sin(a) * r * 2]
+// The Starling mark: a frame holding a play button, two clips and a playhead.
+// Coordinates are the app icon's own, on its 64-unit grid.
+const starling = (n) =>
+  fromCanvas(n, 11, 1.2, (ctx) => {
+    ctx.translate(450 - 32 * 9, 250 - 32 * 9)
+    ctx.scale(9, 9)
+    ctx.lineCap = ctx.lineJoin = 'round'
+    ctx.lineWidth = 2.8
+    ctx.beginPath()
+    ctx.roundRect(5, 9, 54, 46, 5)
+    ctx.stroke()
+    ctx.fill(new Path2D('M24 17v17l13.5-8.5z'))
+    ctx.lineWidth = 2.2
+    for (const x of [11, 34]) {
+      ctx.beginPath()
+      ctx.roundRect(x, 42, 19, 7, 2)
+      ctx.stroke()
+    }
+    ctx.fill(new Path2D('M38 13.5h8v3l-4 3.5-4-3.5z'))
+    ctx.stroke(new Path2D('M42 19v32'))
   })
 
 // A budget ring cut into categories, one slice pulled out.
@@ -284,5 +278,5 @@ const dust = (n) =>
 export const SHAPES = {
   name: text(['ALI ALI', 'AL-JASIM'], 196),
   hello: text(['HELLO'], 290),
-  fish, globe, chip, network, waves, bars, layers, gear, book, wren, vinyl, flock, donut, dust
+  fish, globe, chip, network, waves, bars, layers, gear, book, wren, vinyl, starling, donut, dust
 }

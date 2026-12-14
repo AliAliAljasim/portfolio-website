@@ -8,7 +8,7 @@ A modern, responsive portfolio website built with React and Framer Motion featur
 - A full-screen Three.js particle scene that reshapes and moves for each screen and project
 - Project panels with their own links (`/projects/:id`), including a CPU simulation for the CPU32 project
 - Contact form that opens the visitor's email app (there is no mail server)
-- Animation follows the device's reduced-motion setting, with an on-page switch (`?motion=on` or `?motion=off` also works)
+- Animation follows the device's reduced-motion setting, asking first when the device has it turned off (`?motion=on` or `?motion=off` changes the choice)
 
 React, React Router, Framer Motion, Three.js, Tailwind CSS 4 and Vite.
 
