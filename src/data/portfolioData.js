@@ -168,25 +168,23 @@ export const projects = [
   },
   {
     id: 5,
-    title: "32 Bit CPU - FPGA Board",
-    description: "A 32-bit CPU design implemented on an FPGA board using VHDL, featuring a custom instruction set architecture, pipelining, and memory management to demonstrate fundamental computer architecture concepts.",
+    title: "32-Bit RISC-V CPU",
+    description: "A simple single-cycle, RISC-V style 32-bit processor written in Verilog and simulated in ModelSim.",
     overview: [
-      "A fully functional 32-bit CPU designed from the ground up and synthesised onto an FPGA board using VHDL. The design features a custom instruction set architecture (ISA), a multi-stage pipeline, and a working memory management unit — demonstrating core principles of computer architecture at the hardware level.",
-      "Every component — from the ALU and control unit to the pipeline registers and memory interface — was designed and verified in simulation before being deployed to real hardware. This project was a deep dive into digital design, timing constraints, and the gap between software abstractions and physical circuits."
+      "A 32-bit RISC-V style processor written in Verilog. It runs each instruction in a single cycle and supports core arithmetic, logic, shift and branch instructions.",
+      "The project shows how the datapath, control unit, ALU, register file and memory work together to execute a program. It is run and checked in ModelSim."
     ],
     features: [
-      "Custom 32-bit instruction set architecture (ISA) designed from scratch",
-      "Multi-stage instruction pipeline for improved throughput",
-      "Memory management unit with address decoding",
-      "FPGA-synthesisable VHDL implementation",
-      "Simulation-verified design with testbench coverage"
+      "Arithmetic and logic: ADD, ADDI, SUB, AND, OR, XOR and SLT",
+      "Shifts: SLL, SRL and SRA, with immediate forms",
+      "Branching with BNE",
+      "Separate modules for the datapath, control unit, ALU, register file, immediate generator and memories"
     ],
     highlights: [
-      "Fully synthesised and deployed to real FPGA hardware",
-      "Custom ISA designed from first principles",
-      "Demonstrates pipeline, memory, and control logic at the gate level"
+      "Test programs for ALU logic, shifts and signed numbers, data dependencies and branch loops",
+      "Next steps: full RV32I support, pipelining and FPGA deployment"
     ],
-    technologies: ["VHDL"],
+    technologies: ["Verilog", "ModelSim"],
     github: "https://github.com/AliAliAljasim/cpu32",
     live: "#",
     featured: true,

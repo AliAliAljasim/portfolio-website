@@ -14,7 +14,7 @@ const LOOKS = [
   { id: 7, shape: 'donut', colors: GOLD, line: 'Reads bank statements and tracks budgets, with the AI running on your own machine.' },
   { id: 6, shape: 'fish', colors: AMBER, line: 'Study, earn a fish egg, grow an aquarium.', portrait: true },
   { id: 2, shape: 'globe', colors: CREAM, line: 'Decades of NASA and NOAA records, turned into interactive charts.' },
-  { id: 5, shape: 'chip', colors: GOLD, line: 'A 32-bit processor built in hardware description.' },
+  { id: 5, shape: 'chip', colors: GOLD, line: 'A single-cycle RISC-V style processor written in Verilog.' },
   { id: 1, shape: 'network', colors: AMBER, line: 'Schedules, weighted grades and study suggestions in one app.' },
   { id: 4, shape: 'waves', colors: GOLD, line: 'Centuries of temperature records, parsed in C and plotted with Gnuplot.' },
   { id: 3, shape: 'bars', colors: CREAM, line: 'Everyday arithmetic and finance functions on the command line.' }
